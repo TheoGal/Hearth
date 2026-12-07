@@ -12,3 +12,9 @@ const EXTRA_FONTS: ClockFontInfo[] = [
 export function withForkFonts (builtIn: ClockFontInfo[]): ClockFontInfo[] {
 	return builtIn.slice(0, 2).concat(EXTRA_FONTS, builtIn.slice(2));
 }
+
+/** The thicknesses each extra font offers (its file covers them all; Hearth's steps are 200 Thin to 700 Bold). */
+const ALL: readonly number[] = [200, 300, 400, 500, 600, 700];
+export const FORK_FONT_WEIGHTS: Record<string, readonly number[]> = {
+	commissioner: ALL, manrope: ALL, murecho: ALL, comfortaa: [300, 400, 500, 600, 700]
+};

@@ -50,3 +50,15 @@
 @font-face { font-family: 'Murecho'; font-style: normal; font-weight: 100 900; font-display: block; unicode-range: U+0370-03FF; src: url('./fonts/murecho-greek-wght.woff2') format('woff2'); }
 @font-face { font-family: 'Comfortaa'; font-style: normal; font-weight: 300 700; font-display: block; src: url('./fonts/comfortaa-latin-wght.woff2') format('woff2'); }
 @font-face { font-family: 'Comfortaa'; font-style: normal; font-weight: 300 700; font-display: block; unicode-range: U+0370-03FF; src: url('./fonts/comfortaa-greek-wght.woff2') format('woff2'); }
+
+/* Greek letters for Hearth's own fonts whose typeface has them (Roboto Mono, Jura, Tektur, JetBrains Mono; from @fontsource 5.3.0).
+   Hearth's files have Latin only; these are fetched only when a Greek letter is drawn. */
+@font-face { font-family: 'Roboto Mono'; font-style: normal; font-weight: 200; font-display: block; unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; src: url('./fonts/roboto-mono-greek-200.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto Mono'; font-style: normal; font-weight: 300; font-display: block; unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; src: url('./fonts/roboto-mono-greek-300.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto Mono'; font-style: normal; font-weight: 400; font-display: block; unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; src: url('./fonts/roboto-mono-greek-400.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto Mono'; font-style: normal; font-weight: 500; font-display: block; unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; src: url('./fonts/roboto-mono-greek-500.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto Mono'; font-style: normal; font-weight: 600; font-display: block; unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; src: url('./fonts/roboto-mono-greek-600.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto Mono'; font-style: normal; font-weight: 700; font-display: block; unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; src: url('./fonts/roboto-mono-greek-700.woff2') format('woff2'); }
+@font-face { font-family: 'Jura'; font-style: normal; font-weight: 300 700; font-display: block; unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; src: url('./fonts/jura-greek-wght.woff2') format('woff2'); }
+@font-face { font-family: 'Tektur'; font-style: normal; font-weight: 400 700; font-display: block; unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; src: url('./fonts/tektur-greek-wght.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 200 700; font-display: block; unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; src: url('./fonts/jetbrains-mono-greek-wght.woff2') format('woff2'); }

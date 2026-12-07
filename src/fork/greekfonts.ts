@@ -1,4 +1,4 @@
-// Fork addition: the font choices (Widget font and App names font) offer only fonts that have Greek letters,
+// Fork addition: the font choices (Widget, Date, Weather and App names fonts) offer only fonts that have Greek letters,
 // in every language. A saved font without them (e.g. Hearth's default Outfit) is drawn as Inter.
 
 import {stepValue, type UserConfig} from '../lib/storage';
