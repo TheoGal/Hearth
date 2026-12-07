@@ -155,10 +155,9 @@ This fork deleted this file: Hearth 2.3.0 no longer uses it, and its leftover te
 
 ## 4. After installing the new version
 
-1. **Greek texts:** Hearth now ships Greek itself and machine translates its new texts. To correct one, send the fix to Hearth (issue or pull request for `docs/languages/packs/el.json`), not to this fork.
-2. **New fonts:** if the new Hearth added fonts to the font lists, ask Claude: "check if Hearth's new fonts have Greek letters and update `src/fork/greekfonts.ts`".
-3. **Fixed by Hearth:** if Hearth adds Greek letters for Roboto Mono, Jura, Tektur or JetBrains Mono, or Greek weather city names, ask Claude to remove the fork's version.
-4. **Weather city:** if the city name turned back to English, search for the city again and pick it.
+1. **New fonts:** if the new Hearth added fonts to the font lists, ask Claude: "check if Hearth's new fonts have Greek letters and update `src/fork/greekfonts.ts`".
+2. **Fixed by Hearth:** if Hearth adds Greek letters for Roboto Mono, Jura, Tektur or JetBrains Mono, or Greek weather city names, ask Claude to remove the fork's version.
+3. **Weather city:** if the city name turned back to English, search for the city again and pick it.
 
 ## Files that belong to this fork only
 
