@@ -1,7 +1,7 @@
 const __glob = () => ({});
 
 // src/config/version.ts
-var HEARTH_VERSION = "2.3.0";
+var HEARTH_VERSION = "2.3.1";
 
 // src/config/catalog.ts
 var BASE_CATALOG = [
@@ -107,6 +107,16 @@ var WALLPAPER = {
 // src/config/features.ts
 var NOROOT_MOCK = typeof __NOROOT__ === "undefined" ? false : __NOROOT__;
 
+// src/lib/nrsim.ts
+var NRSIM_KEY = "hearth-sim-nonroot";
+function nrSimOn() {
+  try {
+    return localStorage.getItem(NRSIM_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 // src/lib/luna.ts
 function lunaCall(uri, params = {}, timeoutMs = TIMING.lunaTimeoutMs) {
   return new Promise((resolve, reject) => {
@@ -195,6 +205,8 @@ var en = {
   "pref.weatherOn.desc": "The temperature and conditions under the date.",
   "pref.weatherCity.label": "Weather: city",
   "pref.weatherCity.desc": "The city for the weather. Needs internet.",
+  "pref.weatherSource.label": "Weather: service",
+  "pref.weatherSource.desc": "Where the forecast comes from. Try the other one when the weather does not load or looks wrong.",
   "pref.weatherUnit.label": "Weather: temperature unit",
   "pref.weatherUnit.desc": "Celsius or Fahrenheit.",
   "pref.weatherCityName.label": "Weather: show the city name",
@@ -379,6 +391,10 @@ var en = {
   "pref.screensaverCare.desc": "A thin moving frame keeps a single picture from burning in.",
   "settings.uninstallApps": "Uninstall apps",
   "settings.okUninstallsTheApp": "OK asks to uninstall the app \xB7 Back or Done finishes",
+  "pref.onlineProvider.label": "Wallpaper: online provider",
+  "pref.onlineProvider.desc": "Where the online photos come from; the TV needs the internet. If it does not answer, the picture you have stays. All (shuffled) mixes the three.",
+  "pref.onlineCategory.label": "Wallpaper: online photos category",
+  "pref.onlineCategory.desc": "What the Wallhaven photos show (the other providers have no categories).",
   "pref.wallpaperFit.label": "Wallpaper: picture size",
   "pref.wallpaperFit.desc": "Fit shows the whole picture; Fill crops it to the screen.",
   "pref.screensaverFit.label": "Screensaver: picture size",
@@ -527,6 +543,11 @@ var en = {
   "time.hours": "{n} hours",
   "pref.darker": "{n}% darker",
   "act.export": "Export",
+  "act.next": "Next",
+  "pref.onlineNext.label": "Wallpaper: next picture now",
+  "pref.onlineNext.desc": "OK shows the next online picture at once.",
+  "pref.onlineSave.label": "Wallpaper: save current online wallpaper to the TV",
+  "pref.onlineSave.desc": "OK saves the picture on screen to the Wallpapers folder, to use later as a still wallpaper.",
   "act.save": "Save",
   "act.delete": "Delete",
   "act.restore": "Restore",
@@ -662,6 +683,7 @@ var en = {
   "app.theTvDidnT3": "The TV didn't accept that change{why}",
   "app.checkingForNewApps": "Checking for new apps\u2026",
   "app.startingThePhotoSlideshow": "Starting the photo slideshow",
+  "app.startingTheOnlineSlideshow": "Starting the online photo slideshow",
   "app.builtInBackgroundRestored": "Built-in background restored",
   "app.loadingWallpaper": "Loading wallpaper\u2026",
   "app.startingSlideshow": "Starting slideshow\u2026",
@@ -699,6 +721,31 @@ var en = {
   "app.settingsExported": "Settings saved to {path}",
   "app.settingsExportFailed": "Could not export settings: {why}",
   "app.importingSettings": "Restoring settings\u2026",
+  "sysrestore.title": "Restore system settings too?",
+  "sysrestore.text": "The backup also holds system settings ({list}). Restoring them can change how your TV behaves and includes experimental settings. Your Hearth settings are already restored.",
+  "sysrestore.restore": "Restore system settings",
+  "sysrestore.skip": "Skip, keep this TV as it is",
+  "sysrestore.busy": "Restoring system settings. Please wait.",
+  "sysrestore.doneTitle": "Import finished",
+  "sysrestore.doneOk": "Settings successfully imported.",
+  "sysrestore.doneFailed": "Settings successfully imported but these settings could not be imported: {list}.",
+  "sysrestore.keep": "Keep Hearth in memory",
+  "sysrestore.preload": "LG preloaded apps off",
+  "sysrestore.keys": "Remote buttons",
+  "sysrestore.lgHome": "LG Home replacement",
+  "sysrestore.homeApp": "Hearth as the TV's home app",
+  "sysrestore.replaceHome": "Replace LG Home (helper)",
+  "sysrestore.samHome": "Replace LG Home (SAM)",
+  "sysrestore.passive": "Home key reader",
+  "sysrestore.homeKey": "Home button",
+  "sysrestore.saver": "Screen saver",
+  "sysrestore.powerOn": "Power-on app",
+  "sysrestore.video": "Video wallpaper",
+  "sysrestore.fileMissing": "file not found on this TV",
+  "sysrestore.unknown": "System settings",
+  "import.extrasRestored": "Settings restored; {n} saved items (themes, Most used) return after Hearth restarts",
+  "import.extrasFailed": "Settings restored, but the saved themes and Most used could not be read back",
+  "export.extrasFailed": "Settings saved to {path}; the themes and Most used file could not be written",
   "app.settingsImported": "Settings restored from {path}",
   "app.settingsImportFailed": "Could not import settings: {why}",
   // ----- Settings group headers (T1b; the English name is also the group id) -----
@@ -788,6 +835,7 @@ var en = {
   "help.pref.clockScrim": "A soft glow behind the widget so it reads on any picture. Dark behind light text, light behind dark text.",
   "help.pref.clockOpacity": "How solid the time, date and weather are.",
   "help.pref.weatherOn": "Shows the temperature and conditions under the date. Needs internet.",
+  "help.pref.weatherSource": "Open-Meteo or MET Norway (the forecast behind yr.no). Both are free and need no account; they get only the city's map position. With MET Norway the high and low are those of the next 24 hours.",
   "help.pref.weatherUnit": "Celsius or Fahrenheit.",
   "help.pref.weatherCity": "The city the weather is for. Opens the city list.",
   "help.pref.weatherCityName": "Puts the city name before the temperature.",
@@ -961,6 +1009,10 @@ var en = {
   "picker.okOpensAFolderVideo": "OK opens a folder or picks the video file.",
   "picker.phoneUpload": "Send pictures from your phone",
   "picker.phoneUploadDetail": "Scan a code and pick pictures on the phone (rooted TVs)",
+  "picker.phoneUploadVideo": "Send a video from your phone",
+  "picker.phoneUploadVideoDetail": "Scan a code and pick a video on the phone (rooted TVs)",
+  "picker.phoneUploadIcon": "Send a picture from your phone",
+  "picker.phoneUploadIconDetail": "Scan a code and pick one picture on the phone (rooted TVs)",
   "picker.holdOkDeletes": "Hold OK to delete (only in Hearth's folders).",
   "picker.deleteFileTitle": "Delete this file?",
   "picker.deleteFileText": "{name} will be deleted from the TV. This cannot be undone.",
@@ -982,14 +1034,27 @@ var en = {
   "phoneup.step2": "2  Scan the code",
   "phoneup.step2Text": "Or type: {url}",
   "phoneup.step3": "3  Choose a picture and send",
-  "phoneup.step3Text": "Press Set as Wallpaper. The shown picture is cropped to 16:9 and saved in the TV's Wallpapers folder.",
+  "phoneup.step3Text": "Press Set as Wallpaper. The picture is saved in the TV's Wallpapers folder.",
   "phoneup.open": "Open for {minutes} min or until Back. Pictures sent: {count}",
   "phoneup.closed": "Closed. Pictures sent: {count}. Back returns.",
   "phoneup.noNetwork": "The TV has no home network address (Wi-Fi or cable). Connect it and try again.",
   "phoneup.noEngine": "This TV has neither node nor python3, so it cannot receive pictures.",
   "phoneup.listenFailed": "The TV could not open the upload page. Go back and try again.",
   "phoneup.cannotStart": "Could not start the upload. This needs a rooted TV.",
+  "phoneup.titleVideo": "Send a video from your phone",
+  "phoneup.titleIcon": "Send an icon picture from your phone",
+  "phoneup.step3IconText": "Press Use as icon. The middle square of the picture becomes the icon; the file is also saved in the TV's icons folder.",
+  "phoneup.step3Video": "3  Choose a video and send",
+  "phoneup.step3VideoWall": "Press Set as video wallpaper. The video is saved in the TV's hearth-videos folder.",
+  "phoneup.step3VideoSaver": "Press Set as screensaver. The video is saved in the TV's screensavers folder.",
+  "phoneup.openVideo": "Open for {minutes} min or until Back. Videos sent: {count}",
+  "phoneup.closedVideo": "Closed. Videos sent: {count}. Back returns.",
+  "phoneup.receiving": "Receiving {name}: {recv} of {total} ({percent}%)",
+  "phoneup.videoNotVideo": "That file is not a video (mp4, m4v, mov or webm).",
+  "phoneup.videoNoRoom": "The TV could not save the video (disk full?).",
+  "phoneup.videoStopped": "The upload stopped before the end. Try again.",
   "app.videoWallpaperChosen": "Video wallpaper chosen",
+  "app.screenSaverVideoSet": "Screen saver video set",
   "app.videoCannotPlay": "Video wallpaper: this file cannot be played. The picture is shown instead.",
   "app.videoNotLoaded": "Video wallpaper: the file could not be loaded. The picture is shown instead.",
   "picker.themesFolder": "Themes folder",
@@ -1003,6 +1068,8 @@ var en = {
   "picker.aVideoThatComes": "A video that comes with Hearth, played again and again",
   "picker.photosSlideshow": "Photos slideshow",
   "picker.the25PhotosThat2": "The 25 photos that come with Hearth, one after another. No root or USB needed",
+  "picker.onlinePhotosSlideshow": "Photos slideshow (online)",
+  "picker.onlinePhotosDetail": "Fresh photos from free online providers; pick the provider on the Wallpaper tab",
   "picker.tryAgain": "Try again",
   "picker.readTheStorageAgain": "Read the storage again",
   "picker.noUsbDriveFound": "No USB drive found",
@@ -1057,7 +1124,7 @@ var en = {
   "sourceeditor.okTypesAName": "OK types a name",
   "sourceeditor.icon": "Icon",
   "sourceeditor.orOkToChange": "\u2190 \u2192 or OK to change the icon",
-  "sourceeditor.useAPictureFrom": "Use a picture from a USB drive or the TV",
+  "sourceeditor.useAPictureFrom": "Use a picture from your phone, a USB drive or the TV",
   "sourceeditor.aSquarePictureWorks": "A square picture works best",
   "sourceeditor.needsTheHomebrewChannel": "Needs the Homebrew Channel (root); not available on this TV",
   "sourceeditor.useNameAndIcon": "Use {own} name and icon",
@@ -1108,6 +1175,10 @@ var en = {
   "app.essentials": "Essentials",
   "ess.title": "Edit Essentials",
   "ess.hint": "OK adds or removes a row. \u2190 \u2192 moves a chosen row.",
+  "ess.hintOther": "OK adds or removes a row. Back closes the group, then leaves.",
+  "ess.banner": "EDITING ESSENTIALS",
+  "ess.bannerNote": "Only chooses which rows appear in the Essentials tab",
+  "ess.chosen": "{n} chosen",
   "ess.reset": "Reset to default",
   "ess.resetDetail": "Brings back the standard rows.",
   "app.look": "Look",
@@ -1185,6 +1256,36 @@ var en = {
   // ----- backgrounds, saver brightness -----
   "bg.theme": "The theme's own",
   "bg.photo-show": "Slideshow: Hearth photos",
+  "bg.online-show": "Slideshow: online photos",
+  "onlineprov.all": "All (shuffled)",
+  "onlineprov.wallhaven": "Wallhaven",
+  "onlineprov.picsum": "Picsum (Unsplash photos)",
+  "onlineprov.bing": "Bing daily pictures (archive)",
+  "online.errorTitle": "Online wallpaper not available",
+  "online.errorText": "{provider} did not answer ({reason}). The wallpaper you have now stays and Hearth tries again later. You can pick another provider in Settings > Wallpaper. This is shown once.",
+  "online.saving": "Saving the picture...",
+  "online.nextBusy": "Loading the next picture...",
+  "online.savedTitle": "Wallpaper saved",
+  "online.savedText": "Saved to the TV's Wallpapers folder as {name}. Set it as your wallpaper now, or keep the slideshow going?",
+  "online.setAsWallpaper": "Set as wallpaper",
+  "online.endsSlideshow": "ends the slideshow",
+  "online.keepSlideshow": "Keep the slideshow going",
+  "online.notSavedTitle": "Wallpaper not saved",
+  "online.saveNone": "There is no online picture to save yet. Wait until one has appeared. The slideshow goes on.",
+  "online.saveFailed": "The picture could not be saved ({reason}). The slideshow goes on.",
+  "online.all": "All (shuffled)",
+  "online.nature": "Nature",
+  "online.landscape": "Landscapes",
+  "online.mountains": "Mountains",
+  "online.forest": "Forest",
+  "online.ocean": "Ocean",
+  "online.space": "Space",
+  "online.city": "City",
+  "online.architecture": "Architecture",
+  "online.animals": "Animals",
+  "online.cars": "Cars",
+  "online.abstract": "Abstract",
+  "online.minimalism": "Minimal",
   "bg.charcoal": "Plain: charcoal",
   "bg.navy": "Plain: deep navy",
   "bg.dusk": "Gradient: Dusk (dark)",
@@ -1420,6 +1521,8 @@ var en = {
   "weather.thunderstorm": "Thunderstorm",
   "weather.thunderstormHail": "Thunderstorm, hail",
   "weather.cloudy": "Cloudy",
+  "weather.source.open-meteo": "Open-Meteo",
+  "weather.source.met": "MET Norway (yr.no)",
   "citypicker.okChoosesACityBack": "OK chooses a city \xB7 Back returns to settings",
   "citypicker.popularCities": "Popular cities",
   "citypicker.searchResults": "Search results",
@@ -1642,7 +1745,7 @@ var en = {
   "links.iconDefault": "The browser icon",
   "links.iconOwn": "Your picture",
   "links.iconDefaultNoRoot": "The browser icon (the website icon needs a rooted TV)",
-  "links.iconHint": "OK chooses a picture from a file",
+  "links.iconHint": "OK chooses a picture from your phone or a file",
   "links.nameHint": "OK types a name",
   "links.addressHint": "OK types the address",
   "links.added": "Shortcut added to Home",
@@ -1732,8 +1835,8 @@ function clearLog() {
 
 // src/lib/apps.ts
 function exec(command, timeoutMs = 8e3) {
-  if (NOROOT_MOCK) {
-    const e3 = new Error("Service does not exist: org.webosbrew.hbchannel.service (mock non-root build)");
+  if (NOROOT_MOCK || nrSimOn()) {
+    const e3 = new Error("Service does not exist: org.webosbrew.hbchannel.service (" + (NOROOT_MOCK ? "mock non-root build" : "non-root simulation, Test 51") + ")");
     noteExec(e3);
     return Promise.reject(e3);
   }
@@ -2672,6 +2775,7 @@ var plain = (c3) => [c3, c3, c3];
 var RAW_BACKGROUNDS = [
   { id: "theme", colors: ["", "", ""] },
   { id: "photo-show", colors: ["#10161a", "#10161a", "#080b0d"] },
+  { id: "online-show", colors: ["#10161a", "#10161a", "#080b0d"] },
   { id: "photo-17", num: 1, colors: ["#1a251a", "#141e13", "#09130c"], image: "wallpapers/photo-17.jpg" },
   { id: "photo-02", num: 2, colors: ["#06102e", "#0a1c47", "#192855"], image: "wallpapers/photo-02.jpg" },
   { id: "photo-03", num: 3, colors: ["#455463", "#acaeb1", "#999792"], image: "wallpapers/photo-03.jpg" },
@@ -2717,6 +2821,12 @@ var BACKGROUNDS = RAW_BACKGROUNDS.map((b2) => {
 });
 var PHOTO_IDS = BACKGROUNDS.filter((b2) => !!b2.image).map((b2) => b2.id);
 var BACKGROUND_IDS = BACKGROUNDS.map((b2) => b2.id);
+
+// src/lib/onlinephotos.ts
+var ONLINE_CATEGORIES = ["all", "nature", "landscape", "mountains", "forest", "ocean", "space", "city", "architecture", "animals", "cars", "abstract", "minimalism"];
+var DEFAULT_ONLINE_CATEGORY = "nature";
+var ONLINE_PROVIDERS = ["all", "wallhaven", "picsum", "bing"];
+var DEFAULT_ONLINE_PROVIDER = "wallhaven";
 
 // src/lib/legacyids.ts
 var LEGACY_PHOTO_IDS = {
@@ -3130,7 +3240,8 @@ var DEFAULT_WEATHER = {
   city: DEFAULT_CITY,
   unit: "c",
   showCity: true,
-  showRange: false
+  showRange: false,
+  source: "open-meteo"
 };
 var DEFAULT_CLOCK = {
   show: true,
@@ -3205,6 +3316,8 @@ var DEFAULT_CONFIG = {
   powerOnApp: "",
   powerOnNetwork: false,
   theme: "black",
+  onlineCategory: DEFAULT_ONLINE_CATEGORY,
+  onlineProvider: DEFAULT_ONLINE_PROVIDER,
   background: "photo-17",
   // P41f/P113: the default photo (fish); shown as "Photo: 1" (P107, P113: labels and list order swapped, ids and files unchanged; photo-20 is now "Photo: 17")
   iconScale: RANGES.iconScale.def,
@@ -3391,6 +3504,8 @@ function sanitiseConfig(parsed) {
     screensaverRecursive: parsed.screensaverRecursive === true,
     theme: THEME_IDS.indexOf(parsed.theme) !== -1 ? parsed.theme : "black",
     background: BACKGROUND_IDS.indexOf(parsed.background) !== -1 ? parsed.background : "theme",
+    onlineCategory: ONLINE_CATEGORIES.indexOf(parsed.onlineCategory) !== -1 ? parsed.onlineCategory : DEFAULT_ONLINE_CATEGORY,
+    onlineProvider: ONLINE_PROVIDERS.indexOf(parsed.onlineProvider) !== -1 ? parsed.onlineProvider : DEFAULT_ONLINE_PROVIDER,
     iconScale: ranged(parsed.iconScale, "iconScale"),
     iconOpacity: ranged(parsed.iconOpacity, "iconOpacity"),
     iconGap: ranged(parsed.iconGap, "iconGap"),
@@ -3467,8 +3582,9 @@ function sanitiseConfig(parsed) {
       city,
       unit: wx.unit === "f" ? "f" : "c",
       showCity: wx.showCity !== false,
-      showRange: wx.showRange === true
+      showRange: wx.showRange === true,
       // P109: a saved setting without the field reads as Off (same as a fresh install)
+      source: wx.source === "met" ? "met" : "open-meteo"
     },
     wallpaper: {
       mode: path ? mode : "gradient",

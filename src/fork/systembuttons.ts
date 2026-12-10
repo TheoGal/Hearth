@@ -14,7 +14,11 @@ export interface SystemButton {
 
 /** Top to bottom, as on LG Home. */
 export const SYSTEM_BUTTONS: SystemButton[] = [
-	{key: 'account', label: 'LG Account', targets: [{id: 'com.webos.app.lgaccount'}]},
+	{key: 'account', label: 'LG Account', targets: [
+		{id: 'com.webos.app.overlaymembership'},   // the account overlay (firmware 43.22.04 and later)
+		{id: 'com.webos.app.membership'},          // the full account screen
+		{id: 'com.webos.app.lgaccount'}            // older firmware
+	]},
 	{key: 'notifications', label: 'Notifications', targets: [{id: 'com.webos.app.notificationcenter'}]},
 	{key: 'quicksettings', label: 'Quick Settings', targets: [{id: 'com.webos.app.quicksettings'}]},
 	{key: 'search', label: 'Search', targets: [
@@ -30,9 +34,13 @@ export const LAST_BUTTON = SYSTEM_BUTTONS.length - 1;
 export function openSystemButton (index: number): Promise<void> {
 	const b = SYSTEM_BUTTONS[index];
 	if (!b) return Promise.reject(new Error('no such button'));
+	const tryLaunch = (j: number): Promise<void> => {
+		const t = b.targets[j];
+		return launchApp(t.id, t.params || {}).catch((e) => (j + 1 < b.targets.length ? tryLaunch(j + 1) : Promise.reject(e)));
+	};
 	const next = (i: number): Promise<void> => {
-		// none confirmed (the check can be refused on some TVs): launch the most likely one anyway
-		if (i >= b.targets.length) return launchApp(b.targets[0].id, b.targets[0].params || {});
+		// none confirmed (the check can be refused on some TVs): launch them in order until the TV accepts one
+		if (i >= b.targets.length) return tryLaunch(0);
 		const t = b.targets[i];
 		return appExists(t.id).then((found) => (found ? launchApp(t.id, t.params || {}) : next(i + 1)));
 	};
